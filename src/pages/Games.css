@@ -1,0 +1,543 @@
+/* Base Styles */
+.games-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+}
+
+/* Hero Section */
+.games-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 65vh;
+  padding: 50px 0;
+  background: linear-gradient(135deg, #ff00cc 0%, #3333ff 100%);
+  color: #fff;
+  border-radius: 0 0 40px 40px;
+  margin-bottom: 80px;
+  box-shadow: 0 0 30px rgba(255, 0, 204, 0.6);
+  position: relative;
+  overflow: hidden;
+}
+
+.games-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(0,255,204,0.15)"/></svg>');
+  background-size: cover;
+  animation: subtlePulse 10s infinite ease-in-out;
+}
+
+@keyframes subtlePulse {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.5; }
+}
+
+.hero-content {
+  flex: 1;
+  max-width: 650px;
+}
+
+.games-title {
+  font-size: 4rem;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-shadow: 0 0 15px #00ffcc, 0 0 30px #ff00cc;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.title-icon {
+  font-size: 5rem;
+  color: #00ffcc;
+  text-shadow: 0 0 15px #00ffcc;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.games-subtitle {
+  font-size: 1.4rem;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  color: #e0e0e0;
+  text-shadow: 0 0 5px #00ffcc;
+  opacity: 0.9;
+}
+
+.stats-bar {
+  display: flex;
+  gap: 40px;
+}
+
+.stat {
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 10px;
+  background: linear-gradient(135deg, #ff00cc 0%, #00ffcc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px rgba(255, 0, 204, 0.7);
+}
+
+.stat-label {
+  font-size: 1rem;
+  color: #00ffcc;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.hero-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.floating-game-icons {
+  position: relative;
+  width: 350px;
+  height: 250px;
+}
+
+.game-icon {
+  position: absolute;
+  font-size: 5rem;
+  color: #ff00cc;
+  text-shadow: 0 0 15px #ff00cc, 0 0 30px #ff00cc;
+  animation: float 5s ease-in-out infinite;
+}
+
+.game-icon:nth-child(1) {
+  top: 30px;
+  left: 60px;
+  animation-delay: 0s;
+}
+
+.game-icon:nth-child(2) {
+  top: 100px;
+  left: 160px;
+  animation-delay: 1.5s;
+}
+
+.game-icon:nth-child(3) {
+  top: 50px;
+  left: 240px;
+  animation-delay: 3s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+/* Section Headers */
+.section-header {
+  text-align: center;
+  margin: 80px 0 50px;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px #ff00cc;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.section-header p {
+  font-size: 1.2rem;
+  color: #e0e0e0;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+/* Games Container */
+.games-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.game-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  border-top: 5px solid #00ffcc;
+}
+
+.game-card:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 0 30px rgba(255, 0, 204, 0.8);
+  border-top-color: #ff00cc;
+}
+
+.game-card.active {
+  transform: scale(1.03);
+  box-shadow: 0 0 40px rgba(255, 0, 204, 0.9);
+}
+
+.card-header {
+  padding: 30px 30px 20px;
+  text-align: center;
+}
+
+.game-icon-wrapper {
+  margin-bottom: 20px;
+}
+
+.game-icon-large {
+  font-size: 4rem;
+  color: #ff00cc;
+  text-shadow: 0 0 15px #ff00cc;
+}
+
+.game-card h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #fff;
+  text-shadow: 0 0 10px #00ffcc;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.skill-tag {
+  background: rgba(0, 255, 204, 0.2);
+  padding: 6px 14px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00ffcc;
+  border: 1px solid #00ffcc;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.card-image {
+  position: relative;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 204, 0.7);
+}
+
+.game-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.game-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  transition: background 0.3s ease;
+}
+
+.game-card:hover .game-overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.card-content {
+  padding: 30px;
+}
+
+.game-description {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  color: #e0e0e0;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.benefits-list h4 {
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+  color: #fff;
+  text-shadow: 0 0 5px #ff00cc;
+  text-transform: uppercase;
+}
+
+.benefits-list ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.benefits-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(0, 255, 204, 0.2);
+  position: relative;
+  padding-left: 25px;
+  color: #e0e0e0;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.benefits-list li:before {
+  content: "🎮";
+  position: absolute;
+  left: 0;
+  color: #ff00cc;
+  font-weight: bold;
+}
+
+.card-footer {
+  padding: 0 30px 30px;
+  text-align: center;
+}
+
+.play-button {
+  background: linear-gradient(135deg, #ff00cc, #00ffcc);
+  color: #1a1a3a;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(255, 0, 204, 0.7);
+}
+
+.play-button:hover {
+  background: linear-gradient(135deg, #ff33dd, #33ffdd);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(255, 0, 204, 0.9);
+}
+
+/* Skills Section */
+.skills-section {
+  background: linear-gradient(135deg, #0a0a1f 0%, #1a1a3a 100%);
+  padding: 80px 40px;
+  border-radius: 30px;
+  margin-bottom: 80px;
+  box-shadow: inset 0 0 20px rgba(255, 0, 204, 0.5);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.skill-item {
+  text-align: center;
+  padding: 40px 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 0, 204, 0.5);
+  transition: transform 0.3s ease;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.skill-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px rgba(255, 0, 204, 0.8);
+  border-color: #ff00cc;
+}
+
+.skill-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  color: #ff00cc;
+  text-shadow: 0 0 15px #ff00cc;
+}
+
+.skill-item h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.skill-item p {
+  color: #e0e0e0;
+  line-height: 1.7;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+/* Tournament Section */
+.tournament-section {
+  margin-bottom: 80px;
+}
+
+.tournament-card {
+  background: linear-gradient(135deg, #ff00cc 0%, #3333ff 100%);
+  border-radius: 25px;
+  padding: 50px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  box-shadow: 0 0 30px rgba(255, 0, 204, 0.6);
+}
+
+.tournament-content {
+  flex: 2;
+}
+
+.tournament-content h2 {
+  font-size: 1.8rem;
+  margin-bottom: 15px;
+  opacity: 0.9;
+  text-shadow: 0 0 5px #00ffcc;
+  text-transform: uppercase;
+}
+
+.tournament-content h3 {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px #ff00cc;
+}
+
+.tournament-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  opacity: 0.9;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.tournament-details {
+  margin-bottom: 40px;
+}
+
+.detail {
+  display: flex;
+  margin-bottom: 12px;
+}
+
+.detail-label {
+  font-weight: 700;
+  width: 120px;
+  color: #00ffcc;
+  text-shadow: 0 0 5px #00ffcc;
+}
+
+.detail-value {
+  opacity: 0.9;
+  color: #e0e0e0;
+}
+
+.register-button {
+  background: linear-gradient(135deg, #00ffcc, #ff00cc);
+  color: #1a1a3a;
+  border: none;
+  padding: 18px 35px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  box-shadow: 0 0 15px rgba(0, 255, 204, 0.7);
+}
+
+.register-button:hover {
+  background: linear-gradient(135deg, #33ffdd, #ff33dd);
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(0, 255, 204, 0.9);
+}
+
+.tournament-visual {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.trophy {
+  font-size: 10rem;
+  color: #00ffcc;
+  text-shadow: 0 0 20px #00ffcc;
+  animation: pulse 1.5s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .games-hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 20px;
+  }
+
+  .games-title {
+    font-size: 3rem;
+    justify-content: center;
+  }
+
+  .stats-bar {
+    justify-content: center;
+  }
+
+  .games-container {
+    grid-template-columns: 1fr;
+  }
+
+  .tournament-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .detail {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .games-title {
+    font-size: 2.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 2.2rem;
+  }
+
+  .tournament-card {
+    padding: 30px 20px;
+  }
+
+  .tournament-content h3 {
+    font-size: 2rem;
+  }
+
+  .trophy {
+    font-size: 6rem;
+  }
+}
